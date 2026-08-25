@@ -1,0 +1,1579 @@
+/* ==========================================================================
+   PET PLANET: THE PRINCESS PET KINGDOM - STYLESHEET
+   Webcraft Hackathon 4.0 - Ultra-Feminine Fantasy Theme
+   Palette: #FFD6E8 | #FFC8DD | #FFF0F6 | #FFE5EC | #CDB4DB | #BDE0FE | #FFF8FB
+   ========================================================================== */
+
+/* --- ROOT VARIABLES --- */
+:root {
+  --pink-soft: #FFD6E8;
+  --pink-main: #FFC8DD;
+  --pink-light: #FFF0F6;
+  --pink-blush: #FFE5EC;
+  --lavender: #CDB4DB;
+  --sky-blue: #BDE0FE;
+  --white-cream: #FFF8FB;
+  --pure-white: #FFFFFF;
+  --purple-glow: #F9E2FF;
+  --text-dark: #6D4C5D;
+  --text-heading: #B54278;
+  --shadow-pink: rgba(255, 182, 193, 0.4);
+  --shadow-glow: rgba(205, 180, 219, 0.5);
+  --font-heading: 'Fredoka', 'Great Vibes', cursive, sans-serif;
+  --font-fancy: 'Great Vibes', cursive;
+  --font-body: 'Nunito', sans-serif;
+}
+
+/* --- RESET & GLOBAL STYLES --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--pink-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* --- BACKGROUND ANIMATED ELEMENTS --- */
+.sky-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  font-size: 4rem;
+  opacity: 0.45;
+  animation: cloudDrift 35s linear infinite;
+}
+
+.cloud-1 { top: 10%; left: -10%; animation-duration: 40s; }
+.cloud-2 { top: 40%; left: -15%; animation-duration: 32s; animation-delay: 5s; }
+.cloud-3 { top: 75%; left: -20%; animation-duration: 45s; animation-delay: 12s; }
+
+.floating-paw {
+  position: absolute;
+  font-size: 1.8rem;
+  opacity: 0.35;
+  animation: floatingPaw 8s ease-in-out infinite alternate;
+}
+
+.paw-1 { top: 20%; left: 85%; animation-delay: 0s; }
+.paw-2 { top: 60%; left: 8%; animation-delay: 2s; }
+.paw-3 { top: 80%; left: 80%; animation-delay: 4s; }
+
+.butterfly {
+  position: absolute;
+  font-size: 2rem;
+  animation: floatButterflies 12s ease-in-out infinite;
+}
+
+.butterfly-1 { top: 15%; left: 10%; animation-delay: 1s; }
+.butterfly-2 { top: 65%; left: 88%; animation-delay: 4s; }
+
+.star {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: twinkleStars 3s ease-in-out infinite alternate;
+}
+
+.star-1 { top: 12%; left: 50%; animation-delay: 0.5s; }
+.star-2 { top: 45%; left: 92%; animation-delay: 1.5s; }
+.star-3 { top: 85%; left: 15%; animation-delay: 2.5s; }
+
+.heart {
+  position: absolute;
+  font-size: 1.6rem;
+  animation: floatHearts 10s ease-in infinite;
+}
+
+.heart-1 { bottom: -10%; left: 25%; animation-delay: 0s; }
+.heart-2 { bottom: -10%; left: 55%; animation-delay: 3s; }
+.heart-3 { bottom: -10%; left: 75%; animation-delay: 6s; }
+
+/* --- HEADER & NAVIGATION --- */
+.royal-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 240, 246, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 3px solid var(--pink-main);
+  box-shadow: 0 4px 20px var(--shadow-pink);
+  padding: 0.8rem 2rem;
+}
+
+.royal-nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  text-shadow: 2px 2px 4px var(--purple-glow);
+}
+
+.logo-crown { animation: buttonPulse 2s infinite; }
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 0.4rem 0.6rem;
+  border-radius: 12px;
+}
+
+.nav-links a:hover {
+  color: var(--text-heading);
+  background: var(--pink-blush);
+  transform: translateY(-2px);
+}
+
+.nav-links a.nav-cta {
+  background: linear-gradient(135deg, var(--pink-main), var(--lavender));
+  color: var(--pure-white);
+  padding: 0.5rem 1.2rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px var(--shadow-pink);
+}
+
+.nav-links a.nav-cta:hover {
+  box-shadow: 0 6px 18px var(--shadow-glow);
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* --- MAIN LAYOUT & SECTIONS --- */
+main {
+  position: relative;
+  z-index: 10;
+}
+
+section {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-header h2 {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  color: var(--text-heading);
+  text-shadow: 2px 2px 8px var(--pink-soft);
+  margin-bottom: 0.5rem;
+}
+
+.section-header p {
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  font-style: italic;
+}
+
+/* --- DIVIDERS --- */
+.wave-divider {
+  text-align: center;
+  font-size: 1.5rem;
+  padding: 1.5rem 0;
+  letter-spacing: 0.5rem;
+  background: linear-gradient(90deg, transparent, var(--pink-main), transparent);
+  -webkit-background-clip: text;
+  color: var(--text-heading);
+  opacity: 0.8;
+}
+
+.princess-hr {
+  border: none;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--pink-main), var(--lavender), transparent);
+  margin: 2rem auto;
+  max-width: 80%;
+  border-radius: 3px;
+}
+
+/* --- BUTTONS --- */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 6px 15px var(--shadow-pink);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #FFB6C1, #FFC8DD);
+  color: var(--pure-white);
+  animation: buttonPulse 3s infinite;
+}
+
+.btn-secondary {
+  background: var(--pure-white);
+  color: var(--text-heading);
+  border: 2px solid var(--pink-main);
+}
+
+.btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 10px 22px var(--shadow-glow);
+}
+
+/* 👑 1. HERO SECTION */
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80vh;
+  gap: 2rem;
+  padding-top: 2rem;
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--purple-glow);
+  color: var(--text-heading);
+  padding: 0.4rem 1.2rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--pink-main);
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  color: var(--text-heading);
+  line-height: 1.1;
+  text-shadow: 3px 3px 10px var(--pink-soft);
+  margin-bottom: 0.5rem;
+}
+
+.hero-subtitle {
+  font-family: var(--font-fancy);
+  font-size: 2.2rem;
+  color: #A26789;
+  margin-bottom: 1.5rem;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  max-width: 500px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.hero-visual {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.castle-frame {
+  position: relative;
+  border-radius: 50% 50% 30px 30px;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--pink-main), var(--lavender), var(--sky-blue));
+  box-shadow: 0 15px 35px var(--shadow-pink);
+  animation: princessGlow 4s infinite alternate;
+}
+
+.hero-img {
+  width: 350px;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 50% 50% 20px 20px;
+  border: 6px solid var(--pure-white);
+}
+
+.sparkle-particle {
+  position: absolute;
+  font-size: 2rem;
+  animation: sparklingDust 2s infinite alternate;
+}
+
+.p1 { top: -10px; left: 20px; }
+.p2 { top: 40px; right: -10px; }
+.p3 { bottom: 20px; left: -10px; }
+
+/* 🐾 2. FEATURED ROYAL PETS */
+.pets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.pet-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  border: 2px solid var(--pink-soft);
+  padding: 1.5rem;
+  position: relative;
+  transition: all 0.4s ease;
+  box-shadow: 0 8px 20px rgba(255, 200, 221, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+.pet-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--pink-main);
+  box-shadow: 0 15px 30px var(--shadow-pink);
+  background: var(--pure-white);
+}
+
+.card-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--pink-main);
+  color: var(--pure-white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  border-radius: 15px;
+  z-index: 2;
+}
+
+.pet-img-container {
+  width: 100%;
+  height: 220px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border: 3px solid var(--pink-blush);
+}
+
+.pet-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.pet-card:hover .pet-img-container img {
+  transform: scale(1.08);
+}
+
+.pet-info h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--text-heading);
+  margin-bottom: 0.3rem;
+}
+
+.pet-meta {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 0.8rem;
+}
+
+.pet-meta span {
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
+.pet-info p {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.btn-card {
+  margin-top: auto;
+  width: 100%;
+  text-align: center;
+  background: var(--pink-blush);
+  color: var(--text-heading);
+  padding: 0.6rem;
+  border-radius: 15px;
+  font-size: 0.95rem;
+}
+
+.btn-card:hover {
+  background: var(--pink-main);
+  color: var(--pure-white);
+}
+
+/* 🌸 3. FAIRYTALE ADOPTION STORIES */
+.stories-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.story-card {
+  display: flex;
+  background: rgba(255, 248, 251, 0.85);
+  border-radius: 30px;
+  border: 2px dashed var(--pink-main);
+  overflow: hidden;
+  box-shadow: 0 10px 25px var(--shadow-pink);
+  transition: transform 0.3s ease;
+}
+
+.story-card:hover {
+  transform: scale(1.02);
+}
+
+.story-img-wrap {
+  flex: 1;
+  max-width: 300px;
+}
+
+.story-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-content {
+  flex: 2;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.story-content h3 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--text-heading);
+  margin-bottom: 0.5rem;
+}
+
+.story-quote {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--lavender);
+  margin-bottom: 1rem;
+}
+
+/* 🩷 4. PRINCESS PAW GALLERY (EMOJI TO PICTURE CLICK REVEAL) */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Hide checkbox element */
+.gallery-toggle {
+  display: none;
+}
+
+.gallery-card-wrapper {
+  width: 100%;
+}
+
+.gallery-card {
+  display: block;
+  position: relative;
+  height: 240px;
+  border-radius: 25px;
+  overflow: hidden;
+  background: var(--pure-white);
+  border: 4px solid var(--pink-soft);
+  box-shadow: 0 8px 20px var(--shadow-pink);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.gallery-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--pink-main);
+  box-shadow: 0 15px 30px var(--shadow-glow);
+}
+
+/* Initial Emoji View */
+.gallery-emoji-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, var(--pure-white), var(--pink-blush));
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  z-index: 2;
+}
+
+.gallery-emoji {
+  font-size: 4rem;
+  animation: floatingPaw 4s ease-in-out infinite alternate;
+}
+
+.gallery-label {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--text-heading);
+  margin-top: 0.5rem;
+}
+
+.gallery-tap-hint {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  background: var(--pink-light);
+  padding: 0.3rem 0.8rem;
+  border-radius: 12px;
+  margin-top: 0.8rem;
+}
+
+/* Hidden Image View */
+.gallery-img-state {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.8) rotate(-5deg);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 1;
+}
+
+.gallery-img-state img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(181, 66, 120, 0.8), transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+  color: var(--pure-white);
+}
+
+.gallery-tag {
+  background: var(--pure-white);
+  color: var(--text-heading);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: 10px;
+  align-self: flex-start;
+  margin-bottom: 0.3rem;
+}
+
+.gallery-overlay p {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+}
+
+/* Click Transition Effects (:checked) */
+.gallery-toggle:checked + .gallery-card .gallery-emoji-state {
+  opacity: 0;
+  transform: scale(1.2);
+  pointer-events: none;
+}
+
+.gallery-toggle:checked + .gallery-card .gallery-img-state {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  z-index: 3;
+}
+
+/* 🌷 5. FAIRY PET CARE GARDEN (PURE CSS INTERACTIVE EMOJI CARDS) */
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+/* Hide the checkbox input */
+.care-toggle {
+  display: none;
+}
+
+.care-card-wrapper {
+  width: 100%;
+}
+
+.care-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--pure-white);
+  padding: 2.5rem 1.5rem;
+  border-radius: 30px;
+  text-align: center;
+  border: 3px solid var(--pink-soft);
+  box-shadow: 0 10px 25px var(--shadow-pink);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  position: relative;
+  min-height: 200px;
+}
+
+.care-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--pink-main);
+  box-shadow: 0 15px 30px var(--shadow-glow);
+}
+
+.care-icon {
+  font-size: 4rem;
+  transition: transform 0.4s ease;
+  animation: floatingPaw 4s ease-in-out infinite alternate;
+}
+
+.care-card:hover .care-icon {
+  transform: scale(1.2);
+}
+
+/* Initially hide text content */
+.care-details {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0, 1, 0, 1), opacity 0.4s ease, margin-top 0.3s ease;
+  margin-top: 0;
+}
+
+.click-hint {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  background: var(--pink-light);
+  padding: 0.3rem 0.8rem;
+  border-radius: 12px;
+  margin-top: 1rem;
+  transition: opacity 0.3s ease;
+}
+
+.care-card h3 {
+  font-family: var(--font-heading);
+  color: var(--text-heading);
+  font-size: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.care-card p {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+/* Reveal content when clicked (Checkbox is checked) */
+.care-toggle:checked + .care-card {
+  background: linear-gradient(135deg, var(--pure-white), var(--pink-blush));
+  border-color: var(--lavender);
+  box-shadow: 0 15px 35px var(--shadow-glow);
+}
+
+.care-toggle:checked + .care-card .care-details {
+  max-height: 300px;
+  opacity: 1;
+  margin-top: 1.2rem;
+  transition: max-height 0.5s ease-in, opacity 0.5s ease 0.1s;
+}
+
+.care-toggle:checked + .care-card .click-hint {
+  display: none;
+}
+
+/* 🎵 ROYAL PET MEDIA SHOWCASE */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 2rem;
+}
+
+.media-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  border: 3px solid var(--pink-soft);
+  overflow: hidden;
+  box-shadow: 0 10px 25px var(--shadow-pink);
+  transition: all 0.4s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.media-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--pink-main);
+  box-shadow: 0 15px 35px var(--shadow-glow);
+}
+
+.media-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: rgba(255, 200, 221, 0.9);
+  color: var(--text-heading);
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 0.3rem 0.8rem;
+  border-radius: 15px;
+  z-index: 5;
+  backdrop-filter: blur(5px);
+  border: 1px solid var(--pure-white);
+}
+
+.video-container {
+  width: 100%;
+  height: 200px;
+  background: #000;
+  overflow: hidden;
+}
+
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-bottom: 3px solid var(--pink-blush);
+}
+
+.media-details {
+  padding: 1.2rem;
+  text-align: center;
+}
+
+.media-details h3 {
+  font-family: var(--font-heading);
+  color: var(--text-heading);
+  font-size: 1.3rem;
+  margin-bottom: 0.4rem;
+}
+
+.media-details p {
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+.custom-audio {
+  width: 100%;
+  height: 40px;
+  border-radius: 20px;
+  outline: none;
+}
+
+/* Styling Audio Player Accent for Webkit Browsers */
+.custom-audio::-webkit-media-controls-panel {
+  background-color: var(--pink-light);
+}
+
+/* ✨ 6. MAGICAL KINGDOM STATISTICS */
+.stats-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.stat-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pure-white), var(--pink-blush));
+  border: 4px solid var(--pink-main);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 25px var(--shadow-pink);
+  animation: princessGlow 3s infinite alternate;
+  transition: transform 0.3s ease;
+}
+
+.stat-circle:hover {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* 🎠 6.5 ROYAL DRAG & DROP PET PLAYGROUND */
+.playground-section {
+  padding: 3rem 1.5rem;
+}
+
+.playground-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border-radius: 35px;
+  padding: 2.5rem;
+  border: 3px solid var(--pink-main);
+  box-shadow: 0 12px 35px var(--shadow-pink);
+}
+
+.accessories-box {
+  background: linear-gradient(135deg, var(--pure-white), var(--pink-blush));
+  padding: 2rem;
+  border-radius: 25px;
+  border: 2px dashed var(--pink-main);
+  text-align: center;
+}
+
+.accessories-box h3 {
+  font-family: var(--font-heading);
+  color: var(--text-heading);
+  font-size: 1.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.playground-hint {
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.emoji-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.drag-item {
+  font-size: 2.8rem;
+  background: var(--pure-white);
+  padding: 0.8rem;
+  border-radius: 20px;
+  border: 2px solid var(--pink-soft);
+  box-shadow: 0 6px 15px var(--shadow-pink);
+  cursor: grab;
+  user-select: none;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.drag-item:hover {
+  transform: translateY(-5px) scale(1.1);
+  border-color: var(--pink-main);
+  box-shadow: 0 10px 20px var(--shadow-glow);
+}
+
+.drag-item:active {
+  cursor: grabbing;
+  transform: scale(0.95);
+}
+
+.clear-canvas-btn {
+  background: var(--pink-main);
+  color: var(--pure-white);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--shadow-pink);
+  transition: transform 0.2s ease;
+}
+
+.clear-canvas-btn:hover {
+  transform: scale(1.05);
+  background: var(--text-heading);
+}
+
+/* Drop Zone Castle */
+.drop-zone-container {
+  text-align: center;
+}
+
+.drop-zone-container h3 {
+  font-family: var(--font-heading);
+  color: var(--text-heading);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.drop-zone {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  height: 350px;
+  margin: 0 auto;
+  border-radius: 30px;
+  border: 4px dashed var(--lavender);
+  overflow: hidden;
+  background: var(--pink-light);
+  box-shadow: 0 10px 25px var(--shadow-glow);
+}
+
+.pet-model-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+#dropped-items-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Dynamically Placed Dragged Emoji */
+.placed-accessory {
+  position: absolute;
+  font-size: 3.5rem;
+  user-select: none;
+  pointer-events: none;
+  animation: buttonPulse 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+.drop-target-area {
+  position: absolute;
+  bottom: 1rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.drop-msg {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-heading);
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 0.4rem 0.9rem;
+  border-radius: 15px;
+  border: 1px solid var(--pink-main);
+  box-shadow: 0 4px 12px var(--shadow-pink);
+}
+
+@media (max-width: 768px) {
+  .playground-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 🎠 6.8 PET SHOWCASE CAROUSEL & INNER LINK MODALS */
+.pet-carousel-section {
+  padding: 3rem 1.5rem;
+}
+
+.carousel-wrapper {
+  position: relative;
+  max-width: 650px;
+  height: 400px;
+  margin: 0 auto;
+  border-radius: 35px;
+  overflow: hidden;
+  border: 4px solid var(--pink-main);
+  box-shadow: 0 12px 35px var(--shadow-pink);
+  background: var(--pure-white);
+}
+
+.carousel-slide-radio {
+  display: none;
+}
+
+.carousel-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  z-index: 1;
+}
+
+.outer-slide-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.outer-slide-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem 1.5rem 1.2rem;
+  background: linear-gradient(to top, rgba(181, 66, 120, 0.9), transparent);
+  color: var(--pure-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.pet-badge {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-heading);
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.2rem 0.8rem;
+  border-radius: 12px;
+}
+
+.slide-overlay h3 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  margin: 0.3rem 0;
+}
+
+/* Layered Inner Button Link */
+.inner-button-link {
+  position: relative;
+  z-index: 20;
+  pointer-events: auto;
+  display: inline-block;
+  background: var(--pure-white);
+  color: var(--text-heading);
+  padding: 0.6rem 1.4rem;
+  border-radius: 20px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  margin-top: 0.3rem;
+}
+
+.inner-button-link:hover {
+  transform: scale(1.15);
+  background: var(--pink-blush);
+  color: var(--pink-main);
+  box-shadow: 0 8px 20px var(--shadow-glow);
+}
+
+/* Carousel Side Navigation Controls */
+.carousel-controls {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: none;
+  justify-content: space-between;
+  padding: 0 1rem;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.carousel-controls label {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-heading);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  cursor: pointer;
+  border: 2px solid var(--pink-main);
+  box-shadow: 0 4px 12px var(--shadow-pink);
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+
+.carousel-controls label:hover {
+  transform: scale(1.15);
+  background: var(--pink-main);
+  color: var(--pure-white);
+}
+
+/* Slide Radio Triggers */
+#carousel-slide-1:checked ~ .carousel-slides .slide-item-1,
+#carousel-slide-2:checked ~ .carousel-slides .slide-item-2,
+#carousel-slide-3:checked ~ .carousel-slides .slide-item-3,
+#carousel-slide-4:checked ~ .carousel-slides .slide-item-4,
+#carousel-slide-5:checked ~ .carousel-slides .slide-item-5,
+#carousel-slide-6:checked ~ .carousel-slides .slide-item-6 {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+#carousel-slide-1:checked ~ .nav-1,
+#carousel-slide-2:checked ~ .nav-2,
+#carousel-slide-3:checked ~ .nav-3,
+#carousel-slide-4:checked ~ .nav-4,
+#carousel-slide-5:checked ~ .nav-5,
+#carousel-slide-6:checked ~ .nav-6 {
+  display: flex;
+}
+
+/* 🎯 Pure CSS Modal Popups (:target) */
+.pet-modal-view {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 9999;
+}
+
+.pet-modal-view:target {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  background: var(--pure-white);
+  width: 90%;
+  max-width: 420px;
+  border-radius: 30px;
+  padding: 1.8rem;
+  text-align: center;
+  border: 4px solid var(--pink-main);
+  box-shadow: 0 15px 40px var(--shadow-glow);
+  transform: translateY(20px);
+  transition: transform 0.4s ease;
+}
+
+.pet-modal-view:target .modal-card {
+  transform: translateY(0);
+}
+
+.modal-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+}
+
+.modal-card h3 {
+  font-family: var(--font-heading);
+  color: var(--text-heading);
+  font-size: 1.6rem;
+}
+
+.pet-details {
+  font-size: 0.9rem;
+  color: var(--text-heading);
+  margin: 0.4rem 0 0.8rem;
+}
+
+.pet-desc {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+
+.done-btn {
+  display: block;
+  background: var(--pink-main);
+  color: var(--pure-white);
+  padding: 0.8rem 1.2rem;
+  border-radius: 20px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 4px 15px var(--shadow-pink);
+  transition: transform 0.2s ease;
+}
+
+.done-btn:hover {
+  transform: scale(1.05);
+  background: var(--text-heading);
+}
+
+/* 🎀 7. PRINCESS ADOPTION FORM */
+.adoption-section {
+  padding: 2rem 1rem;
+}
+
+.form-wrapper {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(15px);
+  border-radius: 35px;
+  padding: 3rem;
+  border: 3px solid var(--pink-main);
+  box-shadow: 0 15px 40px var(--shadow-pink);
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.princess-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.input-group {
+  position: relative;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  border-radius: 20px;
+  border: 2px solid var(--pink-soft);
+  background: rgba(255, 248, 251, 0.9);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text-dark);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-group textarea {
+  resize: vertical;
+}
+
+.input-group label {
+  position: absolute;
+  left: 1.2rem;
+  top: 1rem;
+  color: #999;
+  font-weight: 600;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+/* Floating Label Effects */
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:not(:placeholder-shown) ~ label,
+.input-group select:focus ~ label,
+.input-group select:valid ~ label {
+  top: -12px;
+  left: 1rem;
+  font-size: 0.8rem;
+  padding: 0 0.5rem;
+  background: var(--pink-main);
+  color: var(--pure-white);
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+  border-color: var(--text-heading);
+  box-shadow: 0 0 12px var(--shadow-pink);
+  background: var(--pure-white);
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, var(--pink-main), var(--lavender));
+  color: var(--pure-white);
+  padding: 1rem;
+  border-radius: 25px;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px var(--shadow-pink);
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 28px var(--shadow-glow);
+  background: linear-gradient(135deg, var(--lavender), var(--pink-main));
+}
+
+/* 🌈 8. DREAMY FOOTER KINGDOM */
+.royal-footer {
+  background: linear-gradient(180deg, var(--pink-light), var(--pink-soft));
+  border-top: 3px solid var(--pink-main);
+  padding: 4rem 2rem 1rem 2rem;
+  margin-top: 4rem;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.footer-col h3 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--text-heading);
+  margin-bottom: 1rem;
+}
+
+.footer-col h4 {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--text-heading);
+  margin-bottom: 1rem;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-col a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.footer-col a:hover {
+  color: var(--text-heading);
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.social-icon {
+  background: var(--pure-white);
+  padding: 0.4rem 0.8rem;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px var(--shadow-pink);
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(181, 66, 120, 0.2);
+  padding-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+/* --- Required @KEYFRAMES ANIMATIONS --- */
+
+/* 1. Cloud Drift */
+@keyframes cloudDrift {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(110vw); }
+}
+
+/* 2. Floating Paw Prints */
+@keyframes floatingPaw {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(10deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* 3. Floating Butterflies */
+@keyframes floatButterflies {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(30px, -30px) rotate(15deg); }
+  50% { transform: translate(10px, -60px) rotate(-10deg); }
+  75% { transform: translate(-20px, -30px) rotate(5deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* 4. Twinkling Stars */
+@keyframes twinkleStars {
+  0% { opacity: 0.2; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.3); }
+}
+
+/* 5. Sparkling Fairy Dust */
+@keyframes sparklingDust {
+  0% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+  100% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+}
+
+/* 6. Floating Hearts */
+@keyframes floatHearts {
+  0% { bottom: -10%; opacity: 0; transform: translateX(0); }
+  50% { opacity: 0.8; }
+  100% { bottom: 110%; opacity: 0; transform: translateX(50px); }
+}
+
+/* 7. Princess Glow */
+@keyframes princessGlow {
+  0% { box-shadow: 0 0 15px var(--pink-main); }
+  100% { box-shadow: 0 0 35px var(--lavender), 0 0 15px var(--sky-blue); }
+}
+
+/* 8. Button Pulse */
+@keyframes buttonPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* --- RESPONSIVE DESIGN (MEDIA QUERIES) --- */
+
+/* Tablet Optimization */
+@media (max-width: 992px) {
+  .hero-section {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 1rem;
+  }
+
+  .hero-description {
+    margin: 0 auto 2rem auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .story-card {
+    flex-direction: column;
+  }
+
+  .story-img-wrap {
+    max-width: 100%;
+    height: 200px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mobile Optimization */
+@media (max-width: 600px) {
+  .royal-nav {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .hero-title {
+    font-size: 2.8rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.6rem;
+  }
+
+  .hero-img {
+    width: 260px;
+    height: 320px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-wrapper {
+    padding: 1.5rem;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+}
+/* 💖 ROYAL HORIZONTAL RULE STYLES */
+
+/* Card Divider Line */
+.royal-hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--pink-main), transparent);
+  margin: 0.8rem auto;
+  width: 80%;
+  opacity: 0.6;
+}
+
+/* Full Section Divider Line */
+.section-divider-hr {
+  border: none;
+  height: 4px;
+  background: linear-gradient(to right, transparent, var(--pink-soft), var(--pink-main), var(--pink-soft), transparent);
+  margin: 2.5rem auto;
+  width: 90%;
+  border-radius: 2px;
+}
